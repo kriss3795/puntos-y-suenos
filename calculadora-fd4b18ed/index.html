@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de precios</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo privada, clara y amable; números grandes y desglose honesto.
+   IDEA: la etiqueta de precio cosida a mano que va colgada del amigurumi.
+   PICTURE: el precio sugerido enorme en una etiqueta rosada con costura, al lado de los datos.
+   COLOUR and TYPE: colores del logo (frambuesa, rosado, ciruela) y Fredoka + Nunito.
+   LAYOUT: formulario en una columna a la izquierda, etiqueta de resultado fija a la derecha; en celular, resultado arriba. */
+:root{color-scheme:light dark;--bg:light-dark(#fff6f8,#21141a);--card:light-dark(#fffdfd,#2d1c24);--ink:light-dark(#4a1a2c,#f8e6ee);--soft:light-dark(#86586a,#d3b3c0);
+--pink:light-dark(#fde3ec,#3a2230);--rasp:light-dark(#b5335f,#ef8fb3);--line:light-dark(#f2d2de,#4b2c3a);--sage:light-dark(#2f7d45,#7cc98f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.money{white-space:nowrap;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:16px max(4vw,16px);border-bottom:1px dashed var(--line)}
+.top img{width:52px;height:52px}
+.top h1{font-size:clamp(22px,3vw,30px)}.top p{margin:0;color:var(--soft);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(18px,3vw,40px);max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 60px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.res{order:-1}}
+</style>
+<header class="top"><img src="logo.png" alt=""><div><h1>Calculadora de precios</h1><p>Puntos y Sueños · solo para Vale</p></div></header>
+
+<main class="layout">
+<style>
+.form{display:grid;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px}
+.box h2{font-size:20px;margin-bottom:4px}.box>p{margin:0 0 12px;color:var(--soft);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 14px}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}
+label small{font-weight:600;color:var(--soft);font-size:13px}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.inp:focus-within{border-color:var(--rasp)}
+.inp input{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:700 17px Nunito,sans-serif;padding:11px 12px;min-height:46px;outline:0}
+.inp span{padding:0 12px;color:var(--soft);font-weight:700;font-size:14px;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer;line-height:1.2;padding:6px 4px}
+.seg button small{display:block;font-weight:600;color:var(--soft);font-size:12px}
+.seg button[aria-pressed=true]{background:var(--rasp);border-color:var(--rasp);color:#fff}.seg button[aria-pressed=true] small{color:#ffe3ee}
+@media(max-width:420px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button,.ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px dashed var(--rasp);background:transparent;color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer}
+details.box summary{cursor:pointer;font:600 20px Fredoka,sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.box summary::after{content:"+";font-size:24px;color:var(--rasp)}details[open].box summary::after{content:"–"}
+details.box .fields{margin-top:14px}
+.why{margin:12px 0 0;font-size:13px;color:var(--soft)}
+</style>
+<section class="form" aria-label="Datos del pedido">
+ <div class="box">
+  <h2>Pedido</h2><p>Parte desde un ejemplo y ajústalo, o llena todo desde cero.</p>
+  <div class="fields" style="margin-bottom:12px"><label>Nombre del amigurumi o clienta<div class="inp"><input id="name" type="text" placeholder="Ej: Snoopy para Sofi"></div></label></div>
+  <div class="presets" id="presets"></div>
+ </div>
+
+ <div class="box">
+  <h2>Materiales</h2><p>Pesa la lana que usaste (o la que calculas usar) en una pesa de cocina.</p>
+  <div class="fields">
+   <label>Lana Baby Soft<div class="inp"><input id="lana" type="number" inputmode="decimal" min="0" step="1"><span>g</span></div></label>
+   <label>Relleno<div class="inp"><input id="relleno" type="number" inputmode="decimal" min="0" step="1"><span>g</span></div></label>
+   <label>Ojos de seguridad<div class="inp"><input id="ojos" type="number" inputmode="numeric" min="0" step="1"><span>pares</span></div></label>
+   <label>Otros materiales <small>aros, alambre, botones, cascabel</small><div class="inp"><span>$</span><input id="otros" type="number" inputmode="numeric" min="0" step="100"></div></label>
+  </div>
+ </div>
+
+ <div class="box">
+  <h2>Tiempo</h2><p>Cuenta todo: tejer, rellenar, coser y bordar.</p>
+  <div class="fields">
+   <label>Horas tejiendo<div class="inp"><input id="horas" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></div></label>
+   <label>Horas de diseño <small>solo si no había patrón</small><div class="inp"><input id="diseno" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></div></label>
+  </div>
+ </div>
+
+ <div class="box">
+  <h2>Dificultad</h2><p>Premia lo que cuesta más que solo tiempo: detalles finos, colores cambiantes, personajes exactos.</p>
+  <div class="seg" id="dif" role="group" aria-label="Dificultad"></div>
+ </div>
+
+ <details class="box" id="ajustes">
+  <summary>Mis valores fijos</summary>
+  <div class="fields">
+   <label>Lana: precio por 100 g<div class="inp"><span>$</span><input id="pLana" type="number" inputmode="numeric" min="0" step="100"></div></label>
+   <label>Relleno: precio por kilo<div class="inp"><span>$</span><input id="pRelleno" type="number" inputmode="numeric" min="0" step="100"></div></label>
+   <label>Ojos: precio por par<div class="inp"><span>$</span><input id="pOjos" type="number" inputmode="numeric" min="0" step="10"></div></label>
+   <label>Empaque<div class="inp"><span>$</span><input id="pEmp" type="number" inputmode="numeric" min="0" step="100"></div></label>
+   <label>Mi valor por hora<div class="inp"><span>$</span><input id="pHora" type="number" inputmode="numeric" min="0" step="100"></div></label>
+   <label>Ganancia sobre el total<div class="inp"><input id="pMarg" type="number" inputmode="numeric" min="0" max="100" step="1"><span>%</span></div></label>
+  </div>
+  <p class="why">El valor por hora de partida ($1.000) está ajustado a los precios que se cobran hoy por amigurumis en Chile. Como referencia, el sueldo mínimo equivale a unos $3.000 la hora: si algún día quieres subir precios, sube este número. El relleno y los ojos son precios aproximados: cámbialos por lo que de verdad pagas. Todo queda guardado en este teléfono.</p>
+  <button class="ghost" id="reset" type="button" style="margin-top:12px">Volver a los valores de partida</button>
+ </details>
+</section>
+
+<style>
+.res{position:sticky;top:16px}
+@media(max-width:860px){.res{position:static}}
+.tagc{position:relative;background:var(--rasp);color:#fff;border-radius:28px 28px 28px 28px;padding:30px 24px 24px;box-shadow:0 26px 50px -30px rgba(74,26,44,.7)}
+.tagc::before{content:"";position:absolute;inset:9px;border:2px dashed rgba(255,255,255,.55);border-radius:21px;pointer-events:none}
+.hole{position:absolute;top:14px;left:50%;translate:-50% 0;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.tagc .lbl{margin:8px 0 0;font-weight:700;opacity:.85;text-align:center}
+.big{font:600 clamp(46px,7vw,64px)/1 Fredoka,sans-serif;text-align:center;margin:6px 0 4px}
+.sub{text-align:center;font-size:14px;opacity:.85;margin:0}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:14px;padding:6px 18px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.r:last-child{border:0}.r span:first-child{color:var(--soft)}.r b{font-weight:800}
+.r.tot{font-weight:800}.r.tot span:first-child{color:var(--ink)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 4px;background:var(--pink)}
+.bar i{display:block}.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);padding-bottom:10px}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{min-height:48px;border-radius:999px;border:0;font:800 15px Nunito,sans-serif;cursor:pointer;padding:0 14px}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.s{background:var(--sage);color:#fff}
+.cmp{padding:14px 18px}.cmpR{margin:8px 0 0;font-size:14px;color:var(--soft)}.cmpR b{color:var(--ink)}
+.msg{min-height:20px;font-size:14px;color:var(--sage);font-weight:700;text-align:center;margin:8px 0 0}
+</style>
+<aside class="res" aria-live="polite">
+ <div class="tagc"><span class="hole"></span><p class="lbl">Precio sugerido</p><div class="big money" id="precio">$0</div><p class="sub" id="porHora">&nbsp;</p></div>
+ <div class="rows">
+  <div class="bar" id="bar"></div>
+  <div class="leg"><span><i style="background:#e7a9c0"></i>Materiales</span><span><i style="background:#b5335f"></i>Tu trabajo</span><span><i style="background:#7d9c7f"></i>Ganancia</span></div>
+  <div class="r"><span>Lana</span><b class="money" id="oLana"></b></div>
+  <div class="r"><span>Relleno y ojos</span><b class="money" id="oRell"></b></div>
+  <div class="r"><span>Otros materiales y empaque</span><b class="money" id="oOtros"></b></div>
+  <div class="r"><span id="oTrabL">Tu trabajo</span><b class="money" id="oTrab"></b></div>
+  <div class="r"><span id="oMargL">Ganancia</span><b class="money" id="oMarg"></b></div>
+  <div class="r tot"><span>Te queda a ti (sin materiales)</span><b class="money" id="oTuyo"></b></div>
+ </div>
+ <div class="rows cmp"><label>¿Cuánto pensabas cobrar?<div class="inp"><span>$</span><input id="mio" type="number" inputmode="numeric" min="0" step="500" placeholder="Ej: 25000"></div></label><p id="mioR" class="cmpR"></p></div>
+ <div class="acts"><button class="btn s" id="copy" type="button">Copiar mensaje</button><button class="btn p" id="save" type="button">Guardar</button></div>
+ <p class="msg" id="msg"></p>
+</aside>
+</main>
+
+<style>
+.hist{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+.hist h2{font-size:24px;margin-bottom:12px}
+.hl{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.hl li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.hl .t{flex:1}.hl .t b{display:block}.hl .t small{color:var(--soft)}
+.hl .pr{font:600 20px Fredoka,sans-serif;color:var(--rasp)}
+.hl button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px Nunito,sans-serif;padding:0 12px;cursor:pointer}
+.empty{color:var(--soft)}
+</style>
+<section class="hist"><h2>Cotizaciones guardadas</h2><ul class="hl" id="hist"></ul></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={pLana:3400,pRelleno:5000,pOjos:250,pEmp:800,pHora:1000,pMarg:10};
+const DIF=[{k:'Fácil',f:1},{k:'Intermedio',f:1.1},{k:'Difícil',f:1.2},{k:'Experto',f:1.3}];
+const PRE=[
+ {n:'Llavero',lana:20,relleno:10,ojos:1,otros:500,horas:1.5,diseno:0,d:0},
+ {n:'Mediano (≈20 cm)',lana:100,relleno:50,ojos:1,otros:0,horas:6,diseno:0,d:1},
+ {n:'Grande (≈30 cm)',lana:200,relleno:120,ojos:1,otros:0,horas:10,diseno:0,d:1},
+ {n:'Personaje nuevo',lana:120,relleno:60,ojos:1,otros:500,horas:8,diseno:2,d:2}
+];
+const S={get(k,d){try{const v=localStorage.getItem('pys_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('pys_'+k,JSON.stringify(v))}catch(e){}}};
+const clp=n=>'$'+Math.round(n).toLocaleString('es-CL');
+const num=id=>Math.max(0,parseFloat(($(id).value||'0').replace(',','.'))||0);
+let dif=1;
+$('dif').innerHTML=DIF.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===dif}">${d.k}<small>${d.f===1?'sin recargo':'+'+Math.round((d.f-1)*100)+'% al trabajo'}</small></button>`).join('');
+$('presets').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p.n}</button>`).join('');
+const cfg=Object.assign({},DEF,S.get('cfg2',{}));
+for(const k in DEF)$(k).value=cfg[k];
+const draft=S.get('draft2',null);
+const fill=p=>{for(const k of ['lana','relleno','ojos','otros','horas','diseno'])$(k).value=p[k]??'';if(p.name!==undefined)$('name').value=p.name;setDif(p.d??1)};
+const setDif=i=>{dif=i;$('dif').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));calc()};
+let last={};
+const calc=()=>{
+ const c={};for(const k in DEF)c[k]=num(k);S.set('cfg2',c);
+ const lana=num('lana')*c.pLana/100,rell=num('relleno')*c.pRelleno/1000,ojos=num('ojos')*c.pOjos,otros=num('otros')+c.pEmp;
+ const mat=lana+rell+ojos+otros,hrs=num('horas')+num('diseno'),f=DIF[dif].f,trab=hrs*c.pHora*f;
+ const base=mat+trab,raw=base*(1+c.pMarg/100),precio=raw>0?Math.ceil(raw/500)*500:0,marg=precio-base,tuyo=precio-mat;
+ $('precio').textContent=clp(precio);
+ $('porHora').textContent=hrs>0?`Te queda ${clp(tuyo/hrs)} por hora de trabajo`:'Ingresa las horas para ver cuánto ganas por hora';
+ $('oLana').textContent=clp(lana);$('oRell').textContent=clp(rell+ojos);$('oOtros').textContent=clp(otros);
+ $('oTrabL').textContent=`Tu trabajo (${String(+hrs.toFixed(1)).replace('.',',')} h × ${clp(c.pHora)}${f>1?' + '+Math.round((f-1)*100)+'%':''})`;
+ $('oTrab').textContent=clp(trab);$('oMargL').textContent=`Ganancia (${c.pMarg}%, redondeado)`;$('oMarg').textContent=clp(marg);$('oTuyo').textContent=clp(tuyo);
+ const t=precio||1;$('bar').innerHTML=precio?`<i style="width:${mat/t*100}%;background:#e7a9c0"></i><i style="width:${trab/t*100}%;background:#b5335f"></i><i style="width:${Math.max(0,marg)/t*100}%;background:#7d9c7f"></i>`:'';
+ last={name:$('name').value.trim(),lana:num('lana'),relleno:num('relleno'),ojos:num('ojos'),otros:num('otros'),horas:num('horas'),diseno:num('diseno'),d:dif,precio,hrs};
+ S.set('draft2',last);
+ const m=num('mio');$('mioR').innerHTML=m&&hrs?(m-mat>0?`Cobrando <b>${clp(m)}</b>, te quedan <b>${clp((m-mat)/hrs)}</b> por hora después de pagar materiales.`:`Con <b>${clp(m)}</b> no alcanzas a cubrir los materiales (${clp(mat)}).`):'Escribe un precio para ver cuánto ganarías por hora con él.';
+};
+fill(draft||PRE[1]);if(!draft)$('name').value='';
+document.querySelectorAll('.form input,#mio').forEach(i=>i.addEventListener('input',calc));
+$('dif').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDif(+b.dataset.i)});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=$('name').value;fill(PRE[+b.dataset.i]);$('name').value=n;calc()});
+$('reset').onclick=()=>{for(const k in DEF)$(k).value=DEF[k];calc()};
+const flash=t=>{$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',2600)};
+$('copy').onclick=async()=>{
+ const n=last.name?` "${last.name}"`:'';
+ const txt=`¡Hola! Te cuento la cotización de tu amigurumi${n}: ${clp(last.precio)}. Está hecho a mano con lana suave Baby Soft${last.ojos?' y ojos de seguridad':''}. El envío va por pagar según la ciudad. ¿Te tinca? 🧶`;
+ try{await navigator.clipboard.writeText(txt);flash('Mensaje copiado, pégalo en WhatsApp')}catch(e){flash('No se pudo copiar en este navegador')}
+};
+const H=()=>S.get('hist',[]);
+const draw=()=>{const h=H();$('hist').innerHTML=h.length?h.map((x,i)=>`<li><div class="t"><b></b><small></small></div><span class="pr money">${clp(x.precio)}</span><button data-a="load" data-i="${i}" type="button">Abrir</button><button data-a="del" data-i="${i}" type="button" aria-label="Borrar">Borrar</button></li>`).join(''):'<li class="empty">Todavía no guardas cotizaciones. Las que guardes quedan en este teléfono.</li>';
+ h.forEach((x,i)=>{const li=$('hist').children[i];li.querySelector('b').textContent=x.name||'Sin nombre';li.querySelector('small').textContent=`${x.fecha} · ${x.lana} g de lana · ${String(x.hrs).replace('.',',')} h · ${DIF[x.d].k}`})};
+$('save').onclick=()=>{if(!last.precio){flash('Primero ingresa los datos');return}const d=new Date();const h=H();h.unshift({...last,fecha:d.toLocaleDateString('es-CL')});S.set('hist',h.slice(0,60));draw();flash('Cotización guardada')};
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=H(),i=+b.dataset.i;
+ if(b.dataset.a==='load'){fill(h[i]);calc();window.scrollTo({top:0,behavior:'smooth'})}
+ else{h.splice(i,1);S.set('hist',h);draw()}});
+calc();draw();
+}
+</script>
+</body>
+</html>
