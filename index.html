@@ -272,10 +272,10 @@ const P=[
 {n:'Llaveros',c:'Llaveros y más',i:['llaveros','llavero-banana','caballito-mar','pulpito'],d:'Helados, frutas, caballitos de mar y pulpitos para tus llaves o la mochila.'},
 {n:'Pulpitos',c:'Llaveros y más',i:['pulpitos'],d:'Chiquititos y de colores; perfectos para regalar en grupo.'},
 {n:'Donas y galletas',c:'Llaveros y más',i:['donas','galletas'],d:'Comida de juguete para cocinitas, o simplemente para decorar.'},
-{n:'Conejitos de Pascua',c:'Llaveros y más',i:['pascua','pascua-2'],d:'En canastita con pasto, listos para llenar de huevitos.'},
+{n:'Conejitos de Pascua',c:'Otros',i:['pascua','pascua-2'],d:'En canastita con pasto, listos para llenar de huevitos.'},
 {n:'Corazones colgantes',c:'Llaveros y más',i:['corazones'],d:'Corazones con flecos para la manilla de una puerta o un mueble.'},
-{n:'Virgen del Carmen',c:'Llaveros y más',i:['virgen','virgen-2','virgen-3'],d:'Con corona, manto blanco con hilo dorado y el Niño en brazos.'},
-{n:'Muñecos vudú',c:'Llaveros y más',i:['vudu'],d:'Ojos de botón y corazón cosido. Para quienes buscan algo distinto.'},
+{n:'Virgen del Carmen',c:'Otros',i:['virgen','virgen-2','virgen-3'],d:'Con corona, manto blanco con hilo dorado y el Niño en brazos.'},
+{n:'Muñecos vudú',c:'Otros',i:['vudu'],d:'Ojos de botón y corazón cosido. Para quienes buscan algo distinto.'},
 {n:'Conejo vudú alfiletero',c:'Llaveros y más',i:['conejo-zombie'],d:'Conejito vudú que sirve de alfiletero: clava ahí tus alfileres y quedan siempre a mano.'},
 {n:'Van Gogh',c:'Personajes',i:['vangogh','vangogh-2','vangogh-3'],d:'Con su sombrero de paja, barba colorina y un girasol en la solapa.'},
 {n:'Snoopy',c:'Personajes',i:['p-perro-clasico'],d:'El beagle más famoso de las historietas, con su collar rojo.'},
@@ -289,11 +289,11 @@ const P=[
 {n:'BT21 y SKZOO',c:'Personajes',i:['p-kpop','p-skzoo','p-skzoo-2'],d:'Chimmy y Cooky de BT21, y los SKZOO de Stray Kids, con su polera y todo.'},
 {n:'Freddie Mercury',c:'Personajes',i:['p-rock'],d:'Chaqueta amarilla, bigote y micrófono en mano.'},
 {n:'Jamie y Claire, de Outlander',c:'Personajes',i:['p-pareja'],d:'La pareja más querida de las Highlands, con sus cuadrillés.'},
-{n:'Tus abuelos en miniatura',c:'Personajes',i:['p-abuelos'],d:'Retratos tejidos de personas reales, con su ropa y sus detalles.'},
-{n:'Réplica de tu mascota',c:'Personajes',i:['replica-mascota'],d:'Mándame fotos de tu perro o gato y lo tejo igualito.'},
+{n:'Tus abuelos en miniatura',c:'Otros',i:['p-abuelos'],d:'Retratos tejidos de personas reales, con su ropa y sus detalles.'},
+{n:'Perro salchicha',c:'Animalitos',i:['replica-mascota'],d:'Perrito salchicha con orejas largas y pañuelo azul.'},
 {n:'Paddington',c:'Personajes',i:['p-osito-abrigo'],d:'El osito de Londres, con sombrero rojo y abrigo azul de botones.'}
 ];
-const cats=['Todos',...new Set(P.map(p=>p.c))];
+const cats=['Todos','Navidad','Flores','Para bebés','Animalitos','Personajes','Llaveros y más','Otros'].filter(c=>c==='Todos'||P.some(p=>p.c===c));
 const F=document.getElementById('filters'),G=document.getElementById('grid');
 let cur='Todos';
 F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
