@@ -30,7 +30,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;
 a{color:inherit}img{display:block;max-width:100%}
 .band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer}
-.btn svg{width:20px;height:20px;flex:none}.wa{background:var(--wa);color:var(--waInk)}.ghost{background:transparent;border:2px dashed var(--peach);color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}.wa{background:var(--wa);color:var(--waInk)}.pri{background:var(--rasp);color:#fff}.ghost{background:transparent;border:2px dashed var(--peach);color:var(--ink)}
 :focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -52,7 +52,7 @@ a{color:inherit}img{display:block;max-width:100%}
  <a class="logo" href="#inicio" aria-label="Puntos y Sueños, inicio">
   <img src="img/logo.png" alt="" width="46" height="46">
   <span>Puntos y Sueños</span></a>
- <nav aria-label="Secciones"><a href="#encargos">A pedido</a><a href="#catalogo">Catálogo</a><a href="#pedir">Cómo pedir</a></nav>
+ <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#encargos">A pedido</a><a href="#pedir">Cómo pedir</a></nav>
  <a class="btn wa js-wa" data-msg="¡Hola Vale! Vi tu página de Puntos y Sueños y quiero consultar por un amigurumi." href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg><span class="t">Escríbeme</span></a>
 </div></header>
 
@@ -77,62 +77,27 @@ a{color:inherit}img{display:block;max-width:100%}
 </style>
 <section class="band hero" id="inicio"><div class="wrap">
  <div>
-  <h1>Si lo imaginas, <span class="hl">yo lo tejo</span></h1>
-  <p>Soy Vale y tejo amigurumis a mano, punto por punto. Tu personaje animado favorito, tu mascota, un personaje famoso o algo que solo existe en tu cabeza: yo lo diseño y lo tejo para ti.</p>
+  <h1>Amigurumis tejidos a mano, <span class="hl">punto por punto</span></h1>
+  <p>Soy Vale. Elige tu favorito entre más de 50 diseños del catálogo, en los colores que quieras, o pídeme uno a tu medida: tu mascota, tu personaje favorito o algo que imagines.</p>
   <div class="cta">
-   <a class="btn wa js-wa" data-msg="¡Hola Vale! Vi tu página de Puntos y Sueños y quiero pedirte un amigurumi. Te cuento mi idea:" href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Contar mi idea</a>
-   <a class="btn ghost" href="#encargos">Ver lo que he tejido</a>
+   <a class="btn pri" href="#catalogo">Ver catálogo</a>
+   <a class="btn ghost" href="#encargos">Pedir uno a medida</a>
   </div>
   <ul class="chips">
+   <li><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>Más de 50 diseños para elegir</li>
+   <li><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>También a pedido</li>
    <li><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg>Envíos a todo Chile</li>
-   <li><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg>Diseños 100% a pedido</li>
-   <li><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>Hechos a mano, uno por uno</li>
   </ul>
  </div>
  <div class="collage" aria-hidden="true">
   <div class="arch"><img src="img/navidad.jpg" alt=""></div>
-  <div class="dot d1"><img src="img/vangogh.jpg" alt=""></div>
-  <div class="dot d2"><img src="img/replica-mascota.jpg" alt=""></div>
+  <div class="dot d1"><img src="img/osito.jpg" alt=""></div>
+  <div class="dot d2"><img src="img/vangogh.jpg" alt=""></div>
   <svg class="yarn" viewBox="0 0 100 100"><circle cx="50" cy="52" r="34" fill="var(--rasp)"/><g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"><path d="M22 40c18 6 38 6 56-4"/><path d="M18 55c20 6 42 5 64-6"/><path d="M26 72c16 4 32 2 46-8"/><path d="M42 19c-6 20-4 42 8 66"/></g><path d="M80 70c10 8 14 14 16 24" fill="none" stroke="var(--rasp)" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="38" r="9" fill="#fff" opacity=".18"/></svg>
  </div>
 </div></section>
 
-<style>
-.enc{background:var(--sage2)}
-.enc .head p{max-width:40em}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:clamp(10px,1.6vw,18px)}
-.gal figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--peach2);aspect-ratio:4/5}
-.gal figure.wide{grid-column:span 2;aspect-ratio:auto}
-.gal figure::after{content:"";position:absolute;inset:8px;border-radius:15px;border:1.5px dashed rgba(255,255,255,.75);pointer-events:none}
-.gal img{width:100%;height:100%;object-fit:cover}
-.gal figcaption{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(255,253,253,.94);color:#4a1a2c;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;max-width:calc(100% - 20px)}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 28px;margin:30px 0 26px;padding:0;list-style:none}
-.ideas li{display:flex;gap:12px;align-items:flex-start}.ideas svg{width:22px;height:22px;flex:none;color:var(--rasp);margin-top:2px}
-@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure.wide{aspect-ratio:16/10}}
-</style>
-<section class="band enc" id="encargos"><div class="wrap">
- <div class="head"><div><h2>Pídeme literalmente lo que quieras</h2><p>No me limito a un catálogo: si existe en una serie, en un dibujo animado, en una foto de tu perro o solo en tu imaginación, lo diseño desde cero.</p></div></div>
- <div class="gal">
-  <figure><img src="img/vangogh.jpg" alt="Van Gogh, con sus girasoles, tejido a crochet" loading="lazy"><figcaption>Van Gogh, con sus girasoles</figcaption></figure>
-  <figure><img src="img/p-perro-clasico.jpg" alt="Personaje de tira cómica, tejido a crochet" loading="lazy"><figcaption>Snoopy</figcaption></figure>
-  <figure><img src="img/p-luffy.jpg" alt="Pirata de anime, tejido a crochet" loading="lazy"><figcaption>Luffy, de One Piece</figcaption></figure>
-  <figure><img src="img/p-kpop.jpg" alt="Personajes K-pop, tejido a crochet" loading="lazy"><figcaption>Chimmy y Cooky, de BT21</figcaption></figure>
-  <figure><img src="img/p-anime2.jpg" alt="Heroína de anime, tejido a crochet" loading="lazy"><figcaption>Mitsuri, de Demon Slayer</figcaption></figure>
-  <figure><img src="img/p-pochita.jpg" alt="Mascota de anime, tejido a crochet" loading="lazy"><figcaption>Pochita, de Chainsaw Man</figcaption></figure>
-  <figure><img src="img/p-rock.jpg" alt="Leyenda del rock, tejido a crochet" loading="lazy"><figcaption>Freddie Mercury</figcaption></figure>
-  <figure><img src="img/replica-mascota.jpg" alt="Tu mascota, en versión tejida, tejido a crochet" loading="lazy"><figcaption>Tu mascota, en versión tejida</figcaption></figure>
-  <figure><img src="img/p-skzoo.jpg" alt="Peluches de tu banda favorita, tejido a crochet" loading="lazy"><figcaption>SKZOO, de Stray Kids</figcaption></figure>
-  <figure><img src="img/p-pareja.jpg" alt="Jamie y Claire, de Outlander, tejido a crochet" loading="lazy"><figcaption>Jamie y Claire, de Outlander</figcaption></figure>
-  <figure><img src="img/p-abuelos.jpg" alt="Tus abuelos, en miniatura, tejido a crochet" loading="lazy"><figcaption>Tus abuelos, en miniatura</figcaption></figure>
-  <figure><img src="img/p-osito-abrigo.jpg" alt="Osito de cuento, tejido a crochet" loading="lazy"><figcaption>Paddington</figcaption></figure>
- </div>
- <ul class="ideas">
-  <li><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg><span>Mándame fotos, una captura o un dibujo de lo que te imaginas.</span></li>
-  <li><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg><span>Te propongo tamaño, colores y precio antes de empezar.</span></li>
-  <li><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg><span>El plazo depende de la dificultad; te lo confirmo al cotizar.</span></li>
- </ul>
- <a class="btn wa js-wa" data-msg="¡Hola Vale! Quiero encargarte un amigurumi personalizado. Te cuento mi idea:" href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Contar mi idea</a>
-</div></section>
+
 
 <style>
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
@@ -164,6 +129,43 @@ a{color:inherit}img{display:block;max-width:100%}
 
 
 <style>
+.enc{background:var(--sage2)}
+.enc .head p{max-width:40em}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:clamp(10px,1.6vw,18px)}
+.gal figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--peach2);aspect-ratio:4/5}
+.gal figure.wide{grid-column:span 2;aspect-ratio:auto}
+.gal figure::after{content:"";position:absolute;inset:8px;border-radius:15px;border:1.5px dashed rgba(255,255,255,.75);pointer-events:none}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(255,253,253,.94);color:#4a1a2c;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;max-width:calc(100% - 20px)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 28px;margin:30px 0 26px;padding:0;list-style:none}
+.ideas li{display:flex;gap:12px;align-items:flex-start}.ideas svg{width:22px;height:22px;flex:none;color:var(--rasp);margin-top:2px}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure.wide{aspect-ratio:16/10}}
+</style>
+<section class="band enc" id="encargos"><div class="wrap">
+ <div class="head"><div><h2>¿No está en el catálogo? También tejo a pedido</h2><p>Si buscas algo especial, como tu mascota, un personaje de tu serie o una idea tuya, lo diseño para ti. Estos son algunos pedidos que me han hecho.</p></div></div>
+ <div class="gal">
+  <figure><img src="img/vangogh.jpg" alt="Van Gogh, con sus girasoles, tejido a crochet" loading="lazy"><figcaption>Van Gogh, con sus girasoles</figcaption></figure>
+  <figure><img src="img/p-perro-clasico.jpg" alt="Personaje de tira cómica, tejido a crochet" loading="lazy"><figcaption>Snoopy</figcaption></figure>
+  <figure><img src="img/p-luffy.jpg" alt="Pirata de anime, tejido a crochet" loading="lazy"><figcaption>Luffy, de One Piece</figcaption></figure>
+  <figure><img src="img/p-kpop.jpg" alt="Personajes K-pop, tejido a crochet" loading="lazy"><figcaption>Chimmy y Cooky, de BT21</figcaption></figure>
+  <figure><img src="img/p-anime2.jpg" alt="Heroína de anime, tejido a crochet" loading="lazy"><figcaption>Mitsuri, de Demon Slayer</figcaption></figure>
+  <figure><img src="img/p-pochita.jpg" alt="Mascota de anime, tejido a crochet" loading="lazy"><figcaption>Pochita, de Chainsaw Man</figcaption></figure>
+  <figure><img src="img/p-rock.jpg" alt="Leyenda del rock, tejido a crochet" loading="lazy"><figcaption>Freddie Mercury</figcaption></figure>
+  <figure><img src="img/replica-mascota.jpg" alt="Tu mascota, en versión tejida, tejido a crochet" loading="lazy"><figcaption>Tu mascota, en versión tejida</figcaption></figure>
+  <figure><img src="img/p-skzoo.jpg" alt="Peluches de tu banda favorita, tejido a crochet" loading="lazy"><figcaption>SKZOO, de Stray Kids</figcaption></figure>
+  <figure><img src="img/p-pareja.jpg" alt="Jamie y Claire, de Outlander, tejido a crochet" loading="lazy"><figcaption>Jamie y Claire, de Outlander</figcaption></figure>
+  <figure><img src="img/p-abuelos.jpg" alt="Tus abuelos, en miniatura, tejido a crochet" loading="lazy"><figcaption>Tus abuelos, en miniatura</figcaption></figure>
+  <figure><img src="img/p-osito-abrigo.jpg" alt="Osito de cuento, tejido a crochet" loading="lazy"><figcaption>Paddington</figcaption></figure>
+ </div>
+ <ul class="ideas">
+  <li><svg viewBox="0 0 24 24"><use href="#i-camera"/></svg><span>Mándame fotos, una captura o un dibujo de lo que te imaginas.</span></li>
+  <li><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg><span>Te propongo tamaño, colores y precio antes de empezar.</span></li>
+  <li><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg><span>El plazo depende de la dificultad; te lo confirmo al cotizar.</span></li>
+ </ul>
+ <a class="btn wa js-wa" data-msg="¡Hola Vale! Quiero encargarte un amigurumi personalizado. Te cuento mi idea:" href="#"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Contar mi idea</a>
+</div></section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px}
 .step{background:var(--card);border:2px dashed var(--line);border-radius:26px;padding:26px 24px}
 .step .ic{width:52px;height:52px;border-radius:50%;background:var(--peach2);display:grid;place-items:center;margin-bottom:14px}
@@ -173,7 +175,7 @@ a{color:inherit}img{display:block;max-width:100%}
 <section class="band" id="pedir"><div class="wrap">
  <div class="head"><div><h2>Cómo pedir</h2><p>Simple, por WhatsApp y directamente conmigo.</p></div></div>
  <div class="steps">
-  <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></div><h3>Cuéntame tu idea</h3><p>Un personaje, tu mascota o algo del catálogo. Mientras más fotos, mejor.</p></div>
+  <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></div><h3>Elige tu favorito</h3><p>Del catálogo, en los colores que quieras, o cuéntame tu idea si buscas algo distinto.</p></div>
   <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></div><h3>Escríbeme</h3><p>Toca el botón de WhatsApp: el mensaje ya va con el nombre del amigurumi.</p></div>
   <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-yarn"/></svg></div><h3>Lo tejo para ti</h3><p>Acordamos colores, precio y plazo. Lo tejo y te aviso cuando está listo.</p></div>
   <div class="step"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div><h3>Llega a tu casa</h3><p>Te lo envío bien empacado a cualquier ciudad de Chile.</p></div>
@@ -236,21 +238,6 @@ dialog::backdrop{background:rgba(40,16,28,.6);backdrop-filter:blur(4px)}
 const WA='56999195925';
 const waLink=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 const P=[
-{n:'Van Gogh',c:'Personajes',i:['vangogh','vangogh-2','vangogh-3'],d:'Con su sombrero de paja, barba colorina y un girasol en la solapa.'},
-{n:'Snoopy',c:'Personajes',i:['p-perro-clasico'],d:'El beagle más famoso de las historietas, con su collar rojo.'},
-{n:'Luffy, de One Piece',c:'Personajes',i:['p-luffy','p-luffy-2'],d:'Con sombrero de paja, chaleco rojo y su cicatriz bajo el ojo.'},
-{n:'Zoro, de One Piece',c:'Personajes',i:['p-verde'],d:'Pelo verde, cicatriz en el ojo y faja roja.'},
-{n:'Sukuna, de Jujutsu Kaisen',c:'Personajes',i:['p-rosado'],d:'Pelo rosado en punta y las marcas de su cara, bordadas a mano.'},
-{n:'Ban, de Nanatsu no Taizai',c:'Personajes',i:['p-canoso'],d:'Pelo plateado y su traje rojo, con todos los detalles.'},
-{n:'Hae-beom',c:'Personajes',i:['p-negro'],d:'Todo negro, con sus ojos blancos bordados.'},
-{n:'Mitsuri, de Demon Slayer',c:'Personajes',i:['p-anime2','p-anime'],d:'Trenzas rosadas con puntas verdes y uniforme negro.'},
-{n:'Pochita, de Chainsaw Man',c:'Personajes',i:['p-pochita','p-pochita-2'],d:'Perrito naranjo con motosierra en la cabeza. También como llavero.'},
-{n:'BT21 y SKZOO',c:'Personajes',i:['p-kpop','p-skzoo','p-skzoo-2'],d:'Chimmy y Cooky de BT21, y los SKZOO de Stray Kids, con su polera y todo.'},
-{n:'Freddie Mercury',c:'Personajes',i:['p-rock'],d:'Chaqueta amarilla, bigote y micrófono en mano.'},
-{n:'Jamie y Claire, de Outlander',c:'Personajes',i:['p-pareja'],d:'La pareja más querida de las Highlands, con sus cuadrillés.'},
-{n:'Tus abuelos en miniatura',c:'Personajes',i:['p-abuelos'],d:'Retratos tejidos de personas reales, con su ropa y sus detalles.'},
-{n:'Réplica de tu mascota',c:'Personajes',i:['replica-mascota'],d:'Mándame fotos de tu perro o gato y lo tejo igualito.'},
-{n:'Paddington',c:'Personajes',i:['p-osito-abrigo'],d:'El osito de Londres, con sombrero rojo y abrigo azul de botones.'},
 {n:'Alce navideño',c:'Navidad',i:['alce'],d:'Alce de cachos grandes con bufanda tejida en rojo, verde y blanco.'},
 {n:'Árbol de Navidad',c:'Navidad',i:['arbol'],d:'Arbolito con capas onduladas, perlitas de colores y estrella en la punta.'},
 {n:'Gnomos nórdicos',c:'Navidad',i:['gnomos','navidad'],d:'Gorro largo, barba de lana y piernas colgantes para sentarlos en un estante.'},
@@ -289,7 +276,22 @@ const P=[
 {n:'Corazones colgantes',c:'Llaveros y más',i:['corazones'],d:'Corazones con flecos para la manilla de una puerta o un mueble.'},
 {n:'Virgen del Carmen',c:'Llaveros y más',i:['virgen','virgen-2','virgen-3'],d:'Con corona, manto blanco con hilo dorado y el Niño en brazos.'},
 {n:'Muñecos vudú',c:'Llaveros y más',i:['vudu'],d:'Ojos de botón y corazón cosido. Para quienes buscan algo distinto.'},
-{n:'Conejo vudú alfiletero',c:'Llaveros y más',i:['conejo-zombie'],d:'Conejito vudú que sirve de alfiletero: clava ahí tus alfileres y quedan siempre a mano.'}
+{n:'Conejo vudú alfiletero',c:'Llaveros y más',i:['conejo-zombie'],d:'Conejito vudú que sirve de alfiletero: clava ahí tus alfileres y quedan siempre a mano.'},
+{n:'Van Gogh',c:'Personajes',i:['vangogh','vangogh-2','vangogh-3'],d:'Con su sombrero de paja, barba colorina y un girasol en la solapa.'},
+{n:'Snoopy',c:'Personajes',i:['p-perro-clasico'],d:'El beagle más famoso de las historietas, con su collar rojo.'},
+{n:'Luffy, de One Piece',c:'Personajes',i:['p-luffy','p-luffy-2'],d:'Con sombrero de paja, chaleco rojo y su cicatriz bajo el ojo.'},
+{n:'Zoro, de One Piece',c:'Personajes',i:['p-verde'],d:'Pelo verde, cicatriz en el ojo y faja roja.'},
+{n:'Sukuna, de Jujutsu Kaisen',c:'Personajes',i:['p-rosado'],d:'Pelo rosado en punta y las marcas de su cara, bordadas a mano.'},
+{n:'Ban, de Nanatsu no Taizai',c:'Personajes',i:['p-canoso'],d:'Pelo plateado y su traje rojo, con todos los detalles.'},
+{n:'Hae-beom',c:'Personajes',i:['p-negro'],d:'Todo negro, con sus ojos blancos bordados.'},
+{n:'Mitsuri, de Demon Slayer',c:'Personajes',i:['p-anime2','p-anime'],d:'Trenzas rosadas con puntas verdes y uniforme negro.'},
+{n:'Pochita, de Chainsaw Man',c:'Personajes',i:['p-pochita','p-pochita-2'],d:'Perrito naranjo con motosierra en la cabeza. También como llavero.'},
+{n:'BT21 y SKZOO',c:'Personajes',i:['p-kpop','p-skzoo','p-skzoo-2'],d:'Chimmy y Cooky de BT21, y los SKZOO de Stray Kids, con su polera y todo.'},
+{n:'Freddie Mercury',c:'Personajes',i:['p-rock'],d:'Chaqueta amarilla, bigote y micrófono en mano.'},
+{n:'Jamie y Claire, de Outlander',c:'Personajes',i:['p-pareja'],d:'La pareja más querida de las Highlands, con sus cuadrillés.'},
+{n:'Tus abuelos en miniatura',c:'Personajes',i:['p-abuelos'],d:'Retratos tejidos de personas reales, con su ropa y sus detalles.'},
+{n:'Réplica de tu mascota',c:'Personajes',i:['replica-mascota'],d:'Mándame fotos de tu perro o gato y lo tejo igualito.'},
+{n:'Paddington',c:'Personajes',i:['p-osito-abrigo'],d:'El osito de Londres, con sombrero rojo y abrigo azul de botones.'}
 ];
 const cats=['Todos',...new Set(P.map(p=>p.c))];
 const F=document.getElementById('filters'),G=document.getElementById('grid');
